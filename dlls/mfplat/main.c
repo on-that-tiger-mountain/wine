@@ -9293,10 +9293,12 @@ HRESULT WINAPI MFCreateDXGIDeviceManager(UINT *token, IMFDXGIDeviceManager **man
 
     TRACE("%p, %p.\n", token, manager);
 
-    if (do_not_create && do_not_create[0] != '\0')
-    {
+    if (do_not_create[0] != '0' && do_not_create[0] != '\0') {
         FIXME("stubbing out\n");
         return E_NOTIMPL;
+    }
+    else {
+        FIXME("not stubbing out\n");
     }
 
     if (!token || !manager)
