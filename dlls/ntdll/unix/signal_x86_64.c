@@ -109,6 +109,8 @@ static USHORT fs32_sel;  /* selector for %fs in 32-bit mode */
  */
 #ifdef linux
 
+#define MAP_FIXED_NOREPLACE 0x100000
+
 #include <asm/prctl.h>
 static inline int arch_prctl( int func, void *ptr ) { return syscall( __NR_arch_prctl, func, ptr ); }
 
