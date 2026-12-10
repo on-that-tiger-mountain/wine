@@ -28,6 +28,7 @@
 #include <dlfcn.h>
 #include <pthread.h>
 #include <unistd.h>
+#include <sys/syscall.h>
 #include <assert.h>
 
 #include "ntstatus.h"
@@ -36,6 +37,13 @@
 #include "ntuser_private.h"
 
 WINE_DEFAULT_DEBUG_CHANNEL(vulkan);
+
+#if defined(__linux__) && (!defined(__GLIBC__) || (__GLIBC__ == 2 && __GLIBC_MINOR__ < 30))
+#include <sys/types.h>
+static inline pid_t gettid(void) {
+    return syscall(SYS_gettid);
+}
+#endif
 
 static PFN_vkGetDeviceProcAddr p_vkGetDeviceProcAddr;
 static PFN_vkGetInstanceProcAddr p_vkGetInstanceProcAddr;
